@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174c4a">
+  <title>彩の国かるた帖｜郷土かるた読み上げ</title>
+  <meta name="description" content="彩の国21世紀郷土かるたの読み札46枚を、日本語の女性音声で練習できます。速度・回数・間隔をお好みに合わせて調整できます。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="cards.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#reader" aria-label="彩の国かるた帖 ホーム"><img src="assets/mark.svg" alt=""><span>彩の国かるた帖</span></a>
+      <nav aria-label="メインメニュー">
+        <a href="#reader" id="readerLink" aria-current="page"><i data-icon="sound"></i>読み上げ</a>
+        <a href="#library" id="libraryLink"><i data-icon="cards"></i>札一覧</a>
+      </nav>
+      <button class="help-link" id="help"><i data-icon="help"></i><span>使い方</span></button>
+    </div>
+  </header>
+  <main>
+    <section id="readerView" aria-labelledby="readerTitle">
+      <div class="page-head">
+        <div><p class="collection"><span class="line"></span> 彩の国21世紀郷土かるた</p><h1 id="readerTitle">読み上げプレーヤー</h1></div>
+        <span class="deck-count"><i data-icon="cards"></i> 全 <strong data-count>46</strong> 枚</span>
+      </div>
+      <div class="workbench">
+        <div class="left-column">
+          <section class="reader-panel panel" aria-label="読み札と再生操作">
+            <div class="scene">
+              <span class="state-tag" id="sceneTag"><i data-icon="card"></i> 見本札</span>
+              <button class="eye-button" id="visibility" aria-label="読み札を隠す" title="読み札を隠す" aria-pressed="false"><i data-icon="eye"></i></button>
+              <div class="paper" id="paper">
+                <div class="paper-border"></div>
+                <span class="kana-medallion" id="cardKana">あ</span>
+                <div class="verse" id="verse"><span>朝つゆに</span><span>ぬれて輝く</span><span>古代蓮</span></div>
+                <div class="back-design" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
+              </div>
+            </div>
+            <div class="transport">
+              <div class="counter-line">
+                <div><span class="progress-label">読み札の進み具合</span><span class="counter"><b id="used">0</b><span> / <span data-count>46</span> 枚</span></span></div>
+                <span class="remaining">残り <b id="remaining">46</b> 枚</span>
+              </div>
+              <progress id="progress" value="0" max="46" aria-label="出た札の枚数"></progress>
+              <div class="transport-buttons">
+                <button class="secondary repeat-button" id="replay" disabled><i data-icon="replay"></i><span>もう一度</span></button>
+                <button class="primary" id="play"><i data-icon="play"></i><span>読み上げ開始</span></button>
+                <button class="secondary" id="next" disabled><i data-icon="next"></i><span>次の札</span></button>
+              </div>
+              <div class="status-message" id="message" role="status" hidden></div>
+            </div>
+          </section>
+          <section class="history panel" aria-labelledby="historyTitle">
+            <div class="panel-heading"><h2 id="historyTitle"><i data-icon="history"></i>読み上げ履歴 <span class="small-count" id="historyCount">0 枚</span></h2><button class="text-button" id="reset" disabled><i data-icon="reset"></i>リセット</button></div>
+            <div id="historyContent" class="history-content"><p class="history-empty">読み上げた札がここに並びます。</p></div>
+          </section>
+        </div>
+        <aside class="settings panel" aria-labelledby="settingsTitle">
+          <div class="panel-heading"><h2 id="settingsTitle"><i data-icon="sliders"></i>読み上げ設定</h2></div>
+          <div class="settings-body">
+            <fieldset class="order-setting"><legend>読み上げ順</legend><div class="segmented">
+              <label><input type="radio" name="order" value="random" checked><span><i data-icon="shuffle"></i>ランダム</span></label>
+              <label><input type="radio" name="order" value="kana"><span><i data-icon="list"></i>五十音順</span></label>
+            </div></fieldset>
+            <div class="range-setting"><div class="setting-label"><label for="speed">読み上げ速度</label><output for="speed" id="speedValue">1.0 倍</output></div>
+              <input type="range" id="speed" min="0.6" max="1.6" step="0.1" value="1"><div class="ends"><span>ゆっくり</span><span>はやい</span></div>
+            </div>
+            <div class="inline-setting"><label for="phraseGap">句と句の間</label><div class="select-wrap"><select id="phraseGap"><option value="short">短め</option><option value="normal" selected>標準</option><option value="long">長め</option></select><i data-icon="chevron"></i></div></div>
+            <div class="inline-setting"><label for="repeat">1枚を読む回数</label><div class="select-wrap"><select id="repeat"><option value="1">1 回</option><option value="2" selected>2 回</option><option value="3">3 回</option><option value="4">4 回</option><option value="5">5 回</option></select><i data-icon="chevron"></i></div></div>
+            <div class="inline-setting"><label for="repeatGap">繰り返しの間</label><div class="select-wrap"><select id="repeatGap" aria-label="繰り返しの間"></select><i data-icon="chevron"></i></div></div>
+            <div class="range-setting gap-setting"><div class="setting-label"><label for="gap">次の札までの間</label><output for="gap" id="gapValue">5 秒</output></div>
+              <input type="range" id="gap" min="0" max="20" step="1" value="5"><div class="ends"><span>0 秒</span><span>20 秒</span></div>
+            </div>
+            <label class="auto-row"><span>自動で次の札へ</span><input type="checkbox" role="switch" id="auto" checked><span class="switch" aria-hidden="true"></span></label>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="libraryView" aria-labelledby="libraryTitle" hidden>
+      <div class="page-head"><div><p class="collection"><span class="line"></span> 彩の国21世紀郷土かるた</p><h1 id="libraryTitle">読み札一覧</h1></div><span class="deck-count"><i data-icon="cards"></i> 全 <strong data-count>46</strong> 枚</span></div>
+      <div class="library-tools"><label class="search-field"><i data-icon="search"></i><input type="search" id="search" placeholder="かな・地名・本文で検索" aria-label="札を検索"></label><span id="matches" aria-live="polite"></span></div>
+      <div id="libraryGrid" class="library-grid"></div>
+    </section>
+    <footer><span><i data-icon="mic"></i><span id="voiceCredit">読み手　VOICEVOX:四国めたん</span></span><button class="text-button" id="credits">資料・クレジット<i data-icon="book"></i></button></footer>
+  </main>
+  <dialog id="dialog"><div class="dialog-header"><h2 id="dialogTitle"></h2><button class="icon-button" id="closeDialog" aria-label="閉じる"><i data-icon="close"></i></button></div><div id="dialogBody"></div></dialog>
+</body>
+</html>
