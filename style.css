@@ -58,14 +58,24 @@ h1 { font-family: var(--serif); font-size: clamp(1.9rem,3.1vw,2.8rem); font-weig
 .state-tag i { width: 16px; height: 16px; }
 .eye-button { right: 16px; width: 37px; height: 35px; background: #fcfcf3f2; border-radius: 6px; color: var(--teal-dark); }
 .eye-button:hover { background: white; }
-.paper { position: relative; height: 81%; max-height: 274px; aspect-ratio: .77; background-color: #faf5e6; background-image: repeating-linear-gradient(80deg,#baa77c07,#baa77c07 1px,transparent 1px,transparent 4px); border: 1px solid #c3b89c; border-radius: 5px; box-shadow: 3px 6px 0 -2px #e0d6b8, 4px 7px 0 -2px #968e72, 4px 11px 16px #1f392f6b; transform: rotate(-3deg); }
-.paper-border { position: absolute; inset: 6px; border: 1px solid #d4c8a9; border-radius: 2px; pointer-events: none; }
-.kana-medallion { position: absolute; top: 15px; right: 15px; display: grid; place-items: center; width: 38px; height: 38px; padding-bottom: 3px; border-radius: 50%; color: #fff9e9; background: var(--vermilion); font: 700 1.65rem/1 var(--serif); }
-.paper { container-type: size; }
-.verse { position: absolute; top: 22%; bottom: 8%; left: 8%; right: 24%; display: flex; flex-direction: row-reverse; justify-content: space-evenly; gap: 4px; color: #252f2c; }
-.verse span { writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; font: 700 min(var(--verse-size, clamp(1.24rem,1.62vw,1.48rem)),calc(60cqh / var(--longest, 6)))/1.25 var(--serif); letter-spacing: .055em; }
-.verse span:nth-child(2) { margin-top: 8px; }
-.verse span:nth-child(3) { margin-top: 15px; }
+.paper {
+  --card-red: #dc002e;
+  --card-stock: #f3f2df;
+  position: relative; container-type: size; height: 81%; max-height: 274px; aspect-ratio: 632 / 893;
+  background: var(--card-red); box-shadow: 2px 5px 10px #1f392f55;
+}
+.paper::before { content: ""; position: absolute; inset: 2.6% 3% 1.9%; background: var(--card-stock); border: 1px solid #413c32; }
+.paper-border { position: absolute; inset: 4.1% 4.6% 3.2%; border: 1px solid #595947; pointer-events: none; }
+.kana-medallion, .library-card .key {
+  display: grid; place-items: center; background: #dc002e; color: #fffbed;
+  border: 1px solid #333329; border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #f3f2df, 0 0 0 2.5px #414134;
+  font-family: "Yu Kyokasho", "YuKyokasho", var(--serif); font-weight: 500; line-height: 1;
+}
+.kana-medallion { position: absolute; top: 10.1%; right: 14%; width: 20%; aspect-ratio: 1; font-size: 15cqw; }
+.verse { position: absolute; inset: 19% 10% 4%; display: flex; flex-direction: row-reverse; justify-content: space-around; color: #171811; }
+.verse span { writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; font: 500 min(var(--verse-size, 1.5rem),calc(62cqh / var(--longest, 6)))/1.2 var(--serif); letter-spacing: .055em; }
+.verse span:first-child { margin-top: 15cqh; }
 .back-design { position: absolute; inset: 8px; display: none; place-items: center; background-color: #1c5653; background-image: repeating-linear-gradient(45deg,transparent 0 8px,#ffffff12 8px 9px); }
 .back-design img { width: 56px; filter: drop-shadow(0 2px 3px #153b3b); }
 .paper.concealed .verse, .paper.concealed .kana-medallion { display: none; }
@@ -145,7 +155,7 @@ footer i[data-icon] { width: 15px; height: 15px; }
 .library-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(235px,1fr)); gap: 12px; }
 .library-card { display: flex; align-items: center; gap: 14px; text-align: left; padding: 15px; background: #fffdf6; border: 1px solid #d4dace; border-radius: 8px; min-height: 96px; }
 .library-card:hover, .history-chip:hover { border-color: var(--teal); background: #fbfcf4; }
-.library-card .key, .detail-key { border: 1px solid #b2634e; color: var(--vermilion); border-radius: 50%; display: grid; place-items: center; font: 700 1.35rem/1 var(--serif); width: 38px; height: 38px; flex-shrink: 0; }
+.library-card .key { width: 36px; height: 36px; font-size: 1.52rem; flex-shrink: 0; }
 .library-card .lines { font: 600 1.02rem/1.65 var(--serif); }
 .library-card .lines span { display: block; }
 .library-card i { margin-left: auto; width: 16px; color: var(--teal); }
