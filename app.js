@@ -258,7 +258,6 @@
   $("credits").addEventListener("click", () => {
     const links = node("ul");
     for (const [name, href] of [
-      ["群馬大学 郷土かるたコレクション（原札）","https://carta.media.gunma-u.ac.jp/kanto/data_103sainokuni/index.html"],
       ["埼玉県立図書館（札一覧）","https://www.lib.pref.saitama.jp/collection/21.html"],
       ["埼玉県立図書館（二次利用の問い合わせ先）","https://www.lib.pref.saitama.jp/collection/saitama/karuta/index.html"],
       ["埼玉県教育委員会（競技必携）","https://www.pref.saitama.lg.jp/f2215/station/sainokuni21karuta/21karuta-manual.html"],
@@ -269,7 +268,7 @@
       link.href = href; link.target = "_blank"; link.rel = "noopener noreferrer";
       const li = node("li"); li.append(link); links.append(li);
     }
-    openDialog("資料・クレジット", [node("p","","『彩の国21世紀郷土かるた』の著作者は埼玉県教育委員会です。この練習アプリでは、群馬大学所蔵の第2版第2刷に基づいて読み札を文字起こししました。"),node("p","","読み手はVOICEVOX:四国めたん（ノーマル）です。画面の風景は埼玉を題材にしたオリジナルの生成イラストです。"),links]);
+    openDialog("資料・クレジット", [node("p","","『彩の国21世紀郷土かるた』の著作者は埼玉県教育委員会です。"),node("p","","読み手はVOICEVOX:四国めたん（ノーマル）です。画面の風景は埼玉を題材にしたオリジナルの生成イラストです。"),links]);
   });
   updateSettings();
   showRoute();
